@@ -1,0 +1,59 @@
+code,gate,meaning,fix,reference
+hidden_files,automated,A dotfile (.gitkeep/.gitignore/etc.) is in the package,Strip all dotfiles from the zip; remove .gitkeep from git,references/automated-scan.md
+PluginCheck.CodeAnalysis.EnqueuedResources,automated,Script/style not enqueued or inline tag,Use wp_register/enqueue_* + wp_add_inline_*,references/enqueue.md
+WordPress.Security.NonceVerification.Missing,both,State change without nonce check,Add check_ajax_referer + current_user_can; webhooks verify signature via hash_equals,references/sanitization-escaping.md
+WordPress.Security.NonceVerification.Recommended,both,Read of GET/POST without nonce,Sanitize + document; for browser-redirect callbacks verify a token server-side,references/sanitization-escaping.md
+WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,both,$_POST/$_GET used without sanitize,wp_unslash + sanitize_text_field/absint/wc_clean,references/sanitization-escaping.md
+WordPress.Security.ValidatedSanitizedInput.MissingUnslash,both,Superglobal used without wp_unslash,Wrap in wp_unslash() before sanitizing,references/sanitization-escaping.md
+WordPress.Security.EscapeOutput.OutputNotEscaped,both,Echo without escaping,esc_html/esc_attr/esc_url/wp_kses at output; a phpcs:ignore reason like caller-responsibility is NOT accepted,references/real-review-lessons.md
+WordPress.WP.AlternativeFunctions.hardcoded_path,both,Hardcoded WP_CONTENT_DIR/ABSPATH/wp-content path,Use plugin_dir_path/plugins_url/wp_upload_dir; write under uploads/<slug>,references/real-review-lessons.md
+nonce_browser_redirect,both,Return-URL trusts order_id/status from query,Verify a per-order token with hash_equals; not a webhook and not a nonce,references/real-review-lessons.md
+raw_superglobal_logged,both,Raw $_POST/$_REQUEST assigned or logged before sanitize,Sanitize at assignment (map_deep); never log superglobals; cast is not sanitize,references/real-review-lessons.md
+WordPress.DB.PreparedSQL.NotPrepared,automated,Raw SQL without prepare,Use $wpdb->prepare() or a core API (wc_get_orders/WP_Query),references/automated-scan.md
+WordPress.DB.DirectDatabaseQuery.DirectQuery,automated,Direct query to core tables,Prefer core APIs; if unavoidable add caching + justify,references/automated-scan.md
+PluginCheck.CodeAnalysis.Prefixing,both,Global name too generic / reserved prefix,Use a unique >=4-char prefix; namespace counts,references/prefixing.md
+prefix_all_globals,both,Function/class/define not prefixed,Prefix it or move into a PSR-4 namespace,references/prefixing.md
+WordPress.WP.I18n.NonSingularStringLiteralText,automated,__() arg is not a literal string,Pass a literal string; no variable/concatenation,references/i18n.md
+WordPress.WP.I18n.NonSingularStringLiteralDomain,automated,Textdomain arg is a variable/constant,Pass the literal slug string as the domain,references/i18n.md
+WordPress.WP.I18n.MissingArgDomain,automated,Translation call missing textdomain,Add the literal slug as the 2nd arg,references/i18n.md
+WordPress.WP.I18n.TextDomainMismatch,automated,Textdomain != plugin slug,Use the slug as textdomain everywhere (PHP + JS),references/i18n.md
+WordPress.WP.I18n.MissingTranslatorsComment,automated,Placeholder without translators comment,Add /* translators: %s ... */ on the line before; number placeholders %1$s,references/i18n.md
+WordPress.WP.EnqueuedResourceParameters,automated,Missing deps array or version on enqueue,Pass explicit deps array + version (filemtime or constant); null+ignore for external SDK,references/enqueue.md
+WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode,automated,base64_decode / obfuscation,Remove; no encoded or remote code,references/security-extras.md
+PluginCheck.CodeAnalysis.Eval,automated,eval / create_function / assert string,Remove entirely; no dynamic code execution,references/security-extras.md
+WordPress.PHP.DevelopmentFunctions.error_log_var_dump,automated,var_dump/print_r/error_log left in,Strip debug output from shipped code,references/security-extras.md
+WordPress.WP.AlternativeFunctions.file_get_contents,automated,file_get_contents/curl on URL,Use wp_safe_remote_* + timeout + response check,references/security-extras.md
+WordPress.WP.AlternativeFunctions.file_system_operations,automated,Direct fopen/fwrite/unlink,Use WP_Filesystem; write only to uploads dir,references/security-extras.md
+ability_permission_callback,both,wp_register_ability without permission_callback,Add permission_callback with object-level cap (not __return_true),references/abilities-ai-mcp.md
+ai_external_service_undisclosed,manual,LLM provider call not disclosed,Bundle SDK (GPL) + disclose provider in == External services ==,references/abilities-ai-mcp.md
+uninstall_user_data,manual,Deletes user content on uninstall/deactivation,Keep user content; data removal opt-in default off; guard with WP_UNINSTALL_PLUGIN,references/uninstall.md
+prefixing,pcp,PCP prefixing check (globals not uniquely prefixed),Unique >=4-char prefix; namespace counts,references/prefixing.md
+late_escaping,pcp,PCP late-escaping check (output not escaped at sink),Escape late per context; phpcs:ignore needs a real why,references/sanitization-escaping.md
+safe_redirect,pcp,PCP safe-redirect check (wp_redirect to user input),Use wp_safe_redirect(); validate the target,references/security-extras.md
+setting_sanitization,pcp,register_setting without sanitize_callback,Pass a sanitize_callback to register_setting,references/sanitization-escaping.md
+direct_file_access,pcp,PHP file callable directly (no ABSPATH guard),Add defined('ABSPATH')||exit; at top of every PHP file,references/plugin-check.md
+write_file,pcp,Writes files outside uploads / not via WP_Filesystem,Use WP_Filesystem to uploads dir only,references/security-extras.md
+no_unfiltered_uploads,pcp,Sets ALLOW_UNFILTERED_UPLOADS,Remove it; never enable unfiltered uploads,references/security-extras.md
+offloading_files,pcp,Loads assets/code from a remote host,Bundle assets locally; no remote executable code,references/guidelines.md
+localhost,pcp,Hardcoded localhost/127.0.0.1/dev endpoint,Remove dev endpoints; make hosts configurable,references/guidelines.md
+external_admin_menu_links,pcp,Admin menu item points off-site,Admin menu must link in-site; no external redirect,references/guidelines.md
+plugin_updater,pcp,Bundles an update checker / phones home,Remove it; wp.org handles updates,references/guidelines.md
+plugin_uninstall,pcp,Uninstall cleanup issues,uninstall.php guarded by WP_UNINSTALL_PLUGIN; remove only your data,references/uninstall.md
+code_obfuscation,pcp,Obfuscated code (ionCube/Zend/SourceGuardian),Remove obfuscation; ship readable source,references/guidelines.md
+minified_files,pcp,Minified file shipped without source,Include un-minified source or a public build repo,references/guidelines.md
+performant_wp_query_params,pcp,Unbounded/expensive WP_Query params,Avoid posts_per_page=-1; bound queries; index meta,references/plugin-check.md
+enqueued_scripts_in_footer,pcp,Script not loaded in footer,Pass $in_footer=true (or strategy array),references/enqueue.md
+enqueued_scripts_scope,pcp,Asset enqueued on every screen,Gate to admin screen / frontend conditional,references/enqueue.md
+wp_functions_compatibility,pcp,Calls WP function newer than Requires-at-least,Bump Requires at least or guard the call,references/readme-txt.md
+WordPress.PHP.DiscouragedPHPFunctions.serialize,both,unserialize of external data,unserialize($v array(allowed_classes=>false)),references/sanitization-escaping.md
+WordPress.Security.EscapeOutput.UnsafePrintingFunction,both,_e()/printf without escaping,Use esc_html_e / escape each %s arg,references/sanitization-escaping.md
+trademarked_term,automated,Slug/name uses a trademark,Move trademark to subtitle (for X); not in slug,references/guidelines.md
+stable_tag_mismatch,automated,Stable tag != a real version,Set Stable tag to the actual shipped version,references/readme-txt.md
+no_plugin_readme,automated,Missing or invalid readme.txt,Add a valid wp.org-format readme.txt,references/readme-txt.md
+mismatched_plugin_headers,automated,Header requires differ from readme,Sync Requires at least / Requires PHP / WC requires at least both places + MIN_* constants,references/readme-txt.md
+tested_up_to,automated,Tested up to is stale/missing,Set Tested up to to the latest WP major.minor you tested,references/readme-txt.md
+update_modify_header,automated,Ships plugin-update-checker / phones home,Remove it; let wp.org handle updates,references/guidelines.md
+restapi.permission_callback,both,register_rest_route without permission_callback,Add explicit permission_callback with a capability check,references/capabilities.md
+trialware,manual,Crippled stub that only sells pro,Hosted version must function on its own,references/guidelines.md
+external_service_undisclosed,manual,Third-party API call not disclosed,Add == External services == to readme (data/when/TOS URL),references/guidelines.md
+tracking_without_consent,manual,Sends data off-site by default,Make collection opt-in default off; disclose,references/guidelines.md
