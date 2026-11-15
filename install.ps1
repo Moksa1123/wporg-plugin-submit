@@ -13,7 +13,7 @@ $Src  = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Dest = Join-Path $DestRoot $SkillName
 
 New-Item -ItemType Directory -Force -Path $Dest | Out-Null
-foreach ($item in 'SKILL.md', 'README.md', 'LICENSE', 'references', 'scripts', 'data') {
+foreach ($item in 'SKILL.md', 'EXAMPLES.md', 'README.md', 'LICENSE', 'references', 'scripts', 'data', 'examples', 'evals') {
     $p = Join-Path $Src $item
     if (Test-Path $p) { Copy-Item -Recurse -Force -Path $p -Destination $Dest }
 }

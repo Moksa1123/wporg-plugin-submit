@@ -4,7 +4,7 @@ wporg.py — single entry point for the wporg-plugin-submit skill.
 
     python scripts/wporg.py search "<question, zh or en>" [--domain D] [-n 5] [--json]
     python scripts/wporg.py lookup <code-or-check-or-rule-id>
-    python scripts/wporg.py preflight [<plugin-dir-or-zip>]      # runs scripts/preflight.sh
+    python scripts/wporg.py preflight [<plugin-dir-or-zip>]      # runs scripts/preflight.py (= preflight.sh)
     python scripts/wporg.py build [build-zip.sh options]          # runs scripts/build-zip.sh
     python scripts/wporg.py stats                                 # rows per data file, PCP version
     python scripts/wporg.py pending                               # open questions (data/pending.csv)
@@ -203,8 +203,8 @@ def main(argv: list[str] | None = None) -> int:
         return run_script("build-zip.sh", argv[1:])
     a = ap.parse_args(argv)
 
-    if a.cmd == "preflight":
-        return run_script("preflight.sh", [a.target] if a.target else [])
+    if a.cmd == "preflight":  # same checks as preflight.sh, no bash needed
+        return subprocess.call([sys.executable, str(HERE / "preflight.py"), *([a.target] if a.target else [])])
     if a.cmd == "stats":
         for k, v in stats().items():
             print(f"{k}: {v}")

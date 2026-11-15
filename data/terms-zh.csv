@@ -71,3 +71,6 @@ webhook,webhook hash_equals
 錯誤碼,code
 警告,warning
 錯誤,error
+ai 工具,ai_instruction_directory .claude .cursor
+markdown,markdown md
+claude.md,unexpected_markdown_file markdown

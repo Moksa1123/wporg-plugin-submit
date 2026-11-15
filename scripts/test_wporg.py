@@ -80,6 +80,8 @@ def _phpcs_shim(tmp: Path, name: str, exit_code: int) -> tuple[dict, Path]:
     bindir = tmp / name / "bin"
     bindir.mkdir(parents=True)
     log = tmp / name / "phpcs-args.txt"
+    if os.name == "nt":  # Python's shutil.which finds phpcs.bat, like a composer install
+        (bindir / "phpcs.bat").write_text(f'@echo off\r\necho %* > "{log}"\r\nexit /b {exit_code}\r\n', encoding="utf-8")
     shim = bindir / "phpcs"
     shim.write_text(f'#!/usr/bin/env bash\nprintf "%s\\n" "$@" > "{log.as_posix()}"\nexit {exit_code}\n', encoding="utf-8", newline="\n")
     shim.chmod(0o755)
@@ -101,6 +103,9 @@ def setUpModule():
     jobs: dict[str, tuple[Path, dict | None]] = {
         "good": (GOOD, None),
         "bad": (BAD, None),
+        # bash fallback (no Python): must agree with preflight.py on both fixtures
+        "good_bash": (GOOD, {"WPORG_PREFLIGHT_BASH": "1"}),
+        "bad_bash": (BAD, {"WPORG_PREFLIGHT_BASH": "1"}),
         "missing": (TMP / "nope", None),
         "prefix_env": (GOOD, {"WPORG_PREFIX": "zzzz"}),
         # hole 1: version constant via define()
@@ -180,8 +185,19 @@ class Preflight(unittest.TestCase):
         }
         missing = [k for k, v in expected.items() if v not in out]
         self.assertEqual(missing, [], out)
-        planted = sum(p.read_text(encoding="utf-8").count("PLANTED [") for p in BAD.rglob("*") if p.is_file())
-        self.assertGreaterEqual(planted, 10)
+        planted = {int(n) for p in BAD.rglob("*") if p.is_file()
+                   for n in re.findall(r"PLANTED \[(\d+)\]", p.read_text(encoding="utf-8"))}
+        self.assertEqual(planted, {2, 3, 4, 5, 7, 8, 9, 10})  # [1] is the empty assets/.gitkeep; [6] needs phpcs
+        self.assertTrue((BAD / "assets" / ".gitkeep").is_file())
+
+    def test_bash_fallback_matches_python(self):
+        def findings(out):
+            for root in (BAD, GOOD):
+                for form in (str(root), root.as_posix()):
+                    out = out.replace(form + "\\", "").replace(form + "/", "")
+            return sorted(l.strip() for l in out.splitlines() if "FAIL" in l or "warn" in l or l.startswith("        "))
+        for py, sh, rc in (("good", "good_bash", 0), ("bad", "bad_bash", 1)):
+            self.assertEqual(findings(self.run_of(py, rc)), findings(self.run_of(sh, rc)), py)
 
     def test_bad_target_exit_2(self):
         self.run_of("missing", 2)

@@ -18,9 +18,21 @@
 #   WPORG_PREFIX=abcd,Abcd   plugin prefix(es) for check [7]; default = the most
 #                            common first word of the plugin's own global names
 #
+#   WPORG_PREFLIGHT_BASH=1   use the bash checks below even when Python is available
+#
 # Exit code 0 = all pass, 1 = at least one FAIL, 2 = bad target.
-# Requires: grep, find, awk, unzip (for zips). Rule sources: data/rules.csv.
+# With Python 3.8+ on PATH this hands over to scripts/preflight.py (same checks,
+# same output, much faster on Windows). Otherwise the bash version below runs;
+# it requires grep, find, awk, unzip (for zips). Rule sources: data/rules.csv.
 set -uo pipefail
+
+if [ -z "${WPORG_PREFLIGHT_BASH:-}" ]; then
+  for py in python3 python; do
+    if command -v "$py" >/dev/null 2>&1 && "$py" -c 'import sys; sys.exit(sys.version_info < (3, 8))' >/dev/null 2>&1; then
+      exec "$py" "$(dirname "$0")/preflight.py" "$@"
+    fi
+  done
+fi
 
 TARGET="${1:-$(pwd)}"
 FAILS=0
@@ -125,8 +137,9 @@ echo "[7] prefixes"
 DECLS="$(printf '%s\n' "$PHP_FILES" | while IFS= read -r f; do
   [ -n "$f" ] || continue
   grep -qE '^[[:space:]]*namespace[[:space:]]+[A-Za-z]' "$f" && ns=1 || ns=0
-  awk -v f="$f" -v ns="$ns" -v q="'" '
-    BEGIN { Q = "[\"" q "]"
+  # File name via ENVIRON, not -v: -v would treat the backslashes of a Windows path as escapes.
+  WPORG_F="$f" awk -v ns="$ns" -v q="'" '
+    BEGIN { f = ENVIRON["WPORG_F"]; Q = "[\"" q "]"
             DEF = "define[ \t]*[(][ \t]*" Q "[A-Za-z_][A-Za-z0-9_]*" Q
             OPT = "add_option[ \t]*[(][ \t]*" Q "[A-Za-z_][A-Za-z0-9_-]*" Q }
     function name_of(s) { sub("^[^(]*[(][ \t]*" Q, "", s); sub(Q "$", "", s); return s }

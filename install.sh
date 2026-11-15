@@ -13,7 +13,7 @@ DEST_ROOT="${1:-${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}}"
 DEST="$DEST_ROOT/$SKILL_NAME"
 
 mkdir -p "$DEST"
-for item in SKILL.md README.md LICENSE references scripts data; do
+for item in SKILL.md EXAMPLES.md README.md LICENSE references scripts data examples evals; do
   [ -e "$SRC_DIR/$item" ] && cp -R "$SRC_DIR/$item" "$DEST/"
 done
 chmod +x "$DEST/scripts/"*.sh 2>/dev/null || true

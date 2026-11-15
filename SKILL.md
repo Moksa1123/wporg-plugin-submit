@@ -53,15 +53,15 @@ Do NOT use for (hand off instead):
 - driving the upload / SVN release with the Pressship tool → `wordpress-plugin-publish`
 - private plugins that never go to wp.org (the security rules still help)
 
-**Single entry point:** `python scripts/wporg.py` (standard library only; `build` and
-`preflight` call the bash scripts, so bash is needed: Git Bash on Windows).
+**Single entry point:** `python scripts/wporg.py` (standard library only; `build` calls
+`scripts/build-zip.sh`, so it needs bash + git: Git Bash on Windows).
 
 | Command | Who runs it | Purpose |
 |---|---|---|
 | `wporg.py search "<question>"` | user / agent | find the rule, code or reference section (zh or en) |
 | `wporg.py lookup <code>` | user / agent | explain a PCP / PHPCS code or a review key |
 | `wporg.py build [--dir --slug --out --vendor]` | user / agent | clean zip (= `scripts/build-zip.sh`) |
-| `wporg.py preflight <dir-or-zip>` | user / agent | pre-upload gate (= `scripts/preflight.sh`) |
+| `wporg.py preflight <dir-or-zip>` | user / agent | pre-upload gate: `scripts/preflight.py`; `scripts/preflight.sh` runs the same checks (hands over to Python when present, bash fallback otherwise) |
 | `wporg.py pending` | user / agent | open questions nobody has a source for yet |
 | `scripts/test_wporg.py` | maintainer | self-test (fixtures, routing, provenance, numbers) |
 | `scripts/check_numbers.py` | maintainer | every number in this file is registered and true |
