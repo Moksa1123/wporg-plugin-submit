@@ -1,5 +1,8 @@
 # Uninstall & lifecycle — clean up your data, keep the user's
 
+> Every rule in this file is a row in `data/rules.csv` or `data/plugin-check-errors.csv` with its source and trust
+> (官方原始碼 / 官方文件 / 站內風格 / 推論). Cite it with `python scripts/wporg.py search "<topic>"` before answering.
+
 Reviewers note plugins that litter the database with orphaned options/tables on uninstall, and
 plugins that **destroy user content** on deactivation. The rule: **deactivation stops activity;
 uninstall removes the plugin's own data; neither deletes the user's content by default.**

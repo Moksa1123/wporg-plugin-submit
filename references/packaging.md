@@ -1,5 +1,8 @@
 # Packaging the install zip + version/header consistency
 
+> Every rule in this file is a row in `data/rules.csv` or `data/plugin-check-errors.csv` with its source and trust
+> (官方原始碼 / 官方文件 / 站內風格 / 推論). Cite it with `python scripts/wporg.py search "<topic>"` before answering.
+
 The zip you upload (→ SVN) is what users install. It is NOT your dev repo. Build it from a
 clean tracked tree, never by hand-zipping the working directory.
 
@@ -47,13 +50,13 @@ PHP `ZipArchive` (needs the `zip` extension enabled). Avoid Windows PowerShell 5
 ## Version + requires consistency (4+2 places)
 Bump together, or things break silently:
 
-**Version — 4 places:**
+**Version — 4 places** (1 = 3 is a wp.org rule: PCP `stable_tag_mismatch`; 2 and 4 are 站內風格):
 1. Main file header `Version:`
 2. The version constant (e.g. `define('MYPLUGIN_VERSION', ...)`)
 3. `readme.txt` `Stable tag:`
 4. `readme.txt` `== Changelog ==` entry
 
-**Requires — main file header AND readme.txt must agree:**
+**Requires — main file header AND readme.txt must agree** (WP / PHP: PCP `readme_mismatched_header_*` error; WC and MIN_* constants: 站內風格):
 - `Requires at least:` (WP), `Requires PHP:`, and `WC requires at least:` (if WooCommerce).
 - **Plus any runtime gate constant** (`MIN_WP` / `MIN_PHP` / `MIN_WC` used by your
   Requirements/activation check). If the header says WC 9.9 but the constant still says 8.0,

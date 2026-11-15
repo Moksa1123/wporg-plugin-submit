@@ -1,5 +1,8 @@
 # Sanitize · Validate · Escape — the full reference
 
+> Every rule in this file is a row in `data/rules.csv` or `data/plugin-check-errors.csv` with its source and trust
+> (官方原始碼 / 官方文件 / 站內風格 / 推論). Cite it with `python scripts/wporg.py search "<topic>"` before answering.
+
 The wp.org security model in one line: **sanitize on input, validate for logic, escape on
 output.** Three distinct operations — sanitize *transforms* the value, validate *accepts or
 rejects* it, escape *encodes it for a specific output context*. You generally need all three;

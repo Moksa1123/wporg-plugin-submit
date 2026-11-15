@@ -1,5 +1,8 @@
 # Abilities API · AI Client · MCP — submitting AI-enabled plugins
 
+> Every rule in this file is a row in `data/rules.csv` or `data/plugin-check-errors.csv` with its source and trust
+> (官方原始碼 / 官方文件 / 站內風格 / 推論). Cite it with `python scripts/wporg.py search "<topic>"` before answering.
+
 The newest review surface. If your plugin registers **Abilities**, calls an **LLM**, or
 exposes an **MCP** server, the reviewer applies every rule in this skill *plus* AI-specific
 expectations: per-ability authorization, a hard data boundary, confirmation for destructive

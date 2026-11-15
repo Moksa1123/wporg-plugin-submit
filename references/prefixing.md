@@ -1,5 +1,8 @@
 # Prefixing — every plugin-owned global needs a unique prefix
 
+> Every rule in this file is a row in `data/rules.csv` or `data/plugin-check-errors.csv` with its source and trust
+> (官方原始碼 / 官方文件 / 站內風格 / 推論). Cite it with `python scripts/wporg.py search "<topic>"` before answering.
+
 The single most common manual-review rejection. The rule is blunt: **anything your plugin
 puts into a shared/global namespace must carry a unique, ≥4-character, plugin-specific
 prefix** so two plugins never collide. "Unique enough" means a reviewer can't plausibly
@@ -90,6 +93,7 @@ Reviewers sometimes cite a sample that includes false hits. Leave these as-is:
 
 ## Plugin Check codes
 
-`PluginCheck.CodeAnalysis.Prefixing`, `prefix_all_globals`,
-`PluginCheck.CodeAnalysis.EnqueuedResources` (handle prefixing). See
+`WordPress.NamingConventions.PrefixAllGlobals.*` (`NonPrefixedFunctionFound`, `NonPrefixedClassFound`,
+`NonPrefixedConstantFound`, `NonPrefixedHooknameFound`, `NonPrefixedVariableFound`; the sniff's
+`MIN_PREFIX_LENGTH` is 4), run by the PCP check `prefixing`. See
 `data/plugin-check-errors.csv`.

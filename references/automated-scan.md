@@ -1,5 +1,8 @@
 # Automated scan (Plugin Check) — the hard blocks
 
+> Every rule in this file is a row in `data/rules.csv` or `data/plugin-check-errors.csv` with its source and trust
+> (官方原始碼 / 官方文件 / 站內風格 / 推論). Cite it with `python scripts/wporg.py search "<topic>"` before answering.
+
 Run on every upload. If it fails you never reach a human reviewer. Run the official
 **Plugin Check** plugin locally first; these are the items it most often rejects on.
 

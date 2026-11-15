@@ -1,5 +1,8 @@
 # Manual-review: the 4 categories (canonical fixes + reply phrasing)
 
+> Every rule in this file is a row in `data/rules.csv` or `data/plugin-check-errors.csv` with its source and trust
+> (官方原始碼 / 官方文件 / 站內風格 / 推論). Cite it with `python scripts/wporg.py search "<topic>"` before answering.
+
 After the automated scan passes, a human reviewer emails issues. They almost always fall
 into these four buckets. For each: what they flag, the correct fix, and how to phrase the
 reply.

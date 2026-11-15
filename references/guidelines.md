@@ -1,5 +1,8 @@
 # The plugin guidelines — policy rejections the code scan won't catch
 
+> Every rule in this file is a row in `data/rules.csv` or `data/plugin-check-errors.csv` with its source and trust
+> (官方原始碼 / 官方文件 / 站內風格 / 推論). Cite it with `python scripts/wporg.py search "<topic>"` before answering.
+
 The automated scan checks *code*. A human reviewer also enforces the **18 Detailed Plugin
 Guidelines** — policy rules about licensing, data, external code, and honesty. These are the
 rejections no linter flags, and the ones authors are most surprised by. Below: the ones you

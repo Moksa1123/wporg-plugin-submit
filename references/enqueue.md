@@ -1,5 +1,8 @@
 # Enqueueing scripts & styles — the wp.org-safe way
 
+> Every rule in this file is a row in `data/rules.csv` or `data/plugin-check-errors.csv` with its source and trust
+> (官方原始碼 / 官方文件 / 站內風格 / 推論). Cite it with `python scripts/wporg.py search "<topic>"` before answering.
+
 The reviewer's #1 asset complaint: JS/CSS that isn't registered/enqueued through the WP API,
 or raw `<script>`/`<style>` echoed from PHP. The fix pattern is always the same: **register +
 enqueue with an explicit deps array and version, gate it to the screens that need it, and
@@ -144,6 +147,7 @@ webpack pipeline) and not `node_modules/`. See `references/packaging.md`.
 
 ## Plugin Check codes
 
-`PluginCheck.CodeAnalysis.EnqueuedResources`,
+`WordPress.WP.EnqueuedResources.NonEnqueuedScript` / `.NonEnqueuedStylesheet` (PCP check
+`enqueued_resources`),
 `WordPress.WP.EnqueuedResourceParameters` (missing deps/version),
 `WordPress.WP.EnqueuedResourceOffset`. See `data/plugin-check-errors.csv`.

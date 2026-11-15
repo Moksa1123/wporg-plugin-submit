@@ -73,7 +73,7 @@ wporg-plugin-submit/
 ├── SKILL.md                       # entry: gates, quick checklist, workflow, gotchas
 ├── install.sh / install.ps1       # copy the skill into a Claude skills directory
 ├── references/
-│   ├── plugin-check.md            # PCP runbook: UI/CLI, all 31 checks → fix map, errors vs warnings
+│   ├── plugin-check.md            # PCP runbook: UI/CLI, every check → fix map, errors vs warnings
 │   ├── automated-scan.md          # upload-scan hard-blocks (hidden files, prefixes, DB, i18n)
 │   ├── review-categories.md       # the 4 manual-review categories + fixes + reply phrasing
 │   ├── real-review-lessons.md     # battle-tested: sample→sweep, 3-case nonce, phpcs≠escape, paths

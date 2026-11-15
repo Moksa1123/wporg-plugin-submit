@@ -1,5 +1,8 @@
 # Security beyond input/output — files, requests, disallowed calls
 
+> Every rule in this file is a row in `data/rules.csv` or `data/plugin-check-errors.csv` with its source and trust
+> (官方原始碼 / 官方文件 / 站內風格 / 推論). Cite it with `python scripts/wporg.py search "<topic>"` before answering.
+
 `references/sanitization-escaping.md` covers superglobals, SQL, and escaping. This file covers
 the rest of what the scan and reviewer reject: **filesystem writes, file uploads, remote
 requests (SSRF), path traversal, and disallowed/obfuscation calls.**
@@ -110,4 +113,5 @@ or return them in REST/ability output. Don't commit them. Redact in any debug pa
 
 `WordPress.PHP.DiscouragedPHPFunctions.*`, `WordPress.PHP.DevelopmentFunctions.*`
 (var_dump/print_r/error_log), `WordPress.WP.AlternativeFunctions.*` (file_get_contents/curl →
-wp_remote), `PluginCheck.CodeAnalysis.Eval`. See `data/plugin-check-errors.csv`.
+wp_remote), `Generic.PHP.ForbiddenFunctions.Found` (eval, create_function, passthru, proc_open,
+str_rot13, move_uploaded_file — PCP ruleset). See `data/plugin-check-errors.csv`.

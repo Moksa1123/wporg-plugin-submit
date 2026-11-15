@@ -1,5 +1,8 @@
 # Capabilities & permission callbacks — authorization, not just authentication
 
+> Every rule in this file is a row in `data/rules.csv` or `data/plugin-check-errors.csv` with its source and trust
+> (官方原始碼 / 官方文件 / 站內風格 / 推論). Cite it with `python scripts/wporg.py search "<topic>"` before answering.
+
 A nonce proves *the request came from your form* (anti-CSRF). It does **not** prove *this user
 is allowed to do this*. Reviewers reject handlers that check a nonce but never check a
 capability — and REST routes that omit `permission_callback` entirely. Authentication

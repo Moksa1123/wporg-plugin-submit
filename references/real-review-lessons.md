@@ -1,5 +1,8 @@
 # Real-review lessons — what actually gets a plugin re-rejected
 
+> Every rule in this file is a row in `data/rules.csv` or `data/plugin-check-errors.csv` with its source and trust
+> (官方原始碼 / 官方文件 / 站內風格 / 推論). Cite it with `python scripts/wporg.py search "<topic>"` before answering.
+
 Distilled from real multi-round wp.org reviews of a WooCommerce payment/shipping/invoice
 plugin. Every item here is a mistake that **survived one round and got flagged again** — read
 this before resubmitting, because the cited examples in a review email are always a *sample*.

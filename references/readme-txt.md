@@ -1,5 +1,8 @@
 # readme.txt — the exact format wp.org parses
 
+> Every rule in this file is a row in `data/rules.csv` or `data/plugin-check-errors.csv` with its source and trust
+> (官方原始碼 / 官方文件 / 站內風格 / 推論). Cite it with `python scripts/wporg.py search "<topic>"` before answering.
+
 `readme.txt` is not documentation prose — it's a **machine-parsed manifest** that drives your
 directory page, the "Tested up to" badge, the update mechanism, and search. A malformed header
 fails the scan (`no_plugin_readme`); a wrong `Stable tag` breaks updates. Validate it at
@@ -40,12 +43,12 @@ Longer description. Limited Markdown (headings, lists, links, `code`).
 | `=== Plugin Name ===` | 3 `=`, matches the plugin's display name |
 | `Contributors` | wp.org **usernames** (not display names), comma-separated. Wrong/empty here loses your authorship |
 | `Tags` | **max 5**; anything past 5 is ignored. No competitor/brand/keyword stuffing |
-| `Requires at least` | min **WP** version — must equal the main-file header `Requires at least` |
+| `Requires at least` | min **WP** version. Since WP 5.8 the main-file header is the value used; if the readme also has it, PCP errors unless equal (`readme_mismatched_header_requires`) |
 | `Tested up to` | latest WP you tested (major.minor, e.g. `6.8`). Stale value = "untested with your version" warning |
-| `Requires PHP` | must equal main-file header `Requires PHP` |
+| `Requires PHP` | same rule (`readme_mismatched_header_requires_php`) |
 | `Stable tag` | the version users download — must be a **real SVN tag** and match the shipped version + main-file `Version:` |
 | `License` / `License URI` | GPL-compatible; match the main-file header |
-| `WC requires at least` / `WC tested up to` | WooCommerce plugins: must match the main-file headers |
+| `WC requires at least` / `WC tested up to` | WooCommerce plugins: keep equal to the main-file headers (站內風格: PCP does not compare them) |
 
 Short description (the line right after the header block): **≤150 chars**, plain text — it's
 the search-result subtitle. Over-length or marked-up = truncated/flagged.
@@ -57,7 +60,8 @@ the search-result subtitle. Over-length or marked-up = truncated/flagged.
 - **FAQ** — `= Question =` then answer; populates the FAQ tab.
 - **Screenshots** — a numbered list; image files live in `/assets/` of the **SVN repo** (NOT
   the plugin zip) named `screenshot-1.png`, `screenshot-2.png`, … matching the list order.
-- **External services** — **required if you call any third party** (see
+- **External services** — a disclosure is **required if you call any third party** (Handbook
+  common issues, "Undocumented 3rd party"); the section name itself is our convention (推論). See
   `references/guidelines.md` §3/§4): what service, what data is sent, when, + TOS/privacy URLs.
 - **Changelog** — newest version first; every shipped version needs an entry. The entry for
   `Stable tag` must exist.

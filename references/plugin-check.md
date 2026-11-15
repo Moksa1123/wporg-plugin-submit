@@ -1,5 +1,8 @@
 # Plugin Check (PCP) — run it before every upload
 
+> Every rule in this file is a row in `data/rules.csv` or `data/plugin-check-errors.csv` with its source and trust
+> (官方原始碼 / 官方文件 / 站內風格 / 推論). Cite it with `python scripts/wporg.py search "<topic>"` before answering.
+
 **Plugin Check** ("PCP", <https://wordpress.org/plugins/plugin-check/>, repo
 `WordPress/plugin-check`) is the official tool that runs the *same automated checks* the
 directory runs on upload, locally. **Failing PCP errors = the upload scan rejects you before a
@@ -39,7 +42,12 @@ scripts in footer, etc.) — CLI skips them unless you pass `--require=…/plugi
 disallowed files, updaters, prefixing…). `security` = escaping/SQL/uploads. Pass a subset to
 focus, or omit to run all.
 
-## Every check (31) → where the fix lives in this skill
+## Every check → where the fix lives in this skill
+
+The full list (36 checks in Plugin Check 2.2.0, with categories and the PHPCS sniffs each
+runs) is `data/pcp-checks.csv`; every result code with its severity is `data/pcp-codes.csv`.
+Both are extracted from the PCP source by `tools/extract_pcp.py`. Checks missing from the
+table below: `php_error_reporting`, `menu_image_icon`, `ai_provider`, `react_usage`.
 
 | Check slug | Category | Fix reference |
 |---|---|---|
