@@ -1,0 +1,17 @@
+{"meta": {"date": "2026-11-15", "model": "claude-opus-5-5", "how": "subagent 不用任何工具，憑記憶作答"}, "answers": {
+"pcp-hidden-vendor": "會。hidden_files 檢查掃整個外掛的所有檔案（不排除 vendor/），任何點開頭的檔案都會被報 hidden_files 錯誤。",
+"pcp-gitignore-warning": "warning（非 production 環境下 .gitignore 這類開發用隱藏檔降為 warning；production 才是 error）。",
+"pcp-check-count": "28",
+"readme-requires-php-code": "readme_mismatched_header_requires_php",
+"eval-sniff": "Squiz.PHP.Eval",
+"forbidden-str-rot13": "str_rot13 和 move_uploaded_file（列在 Generic.PHP.ForbiddenFunctions 的禁用清單）。",
+"ai-provider-check": "ai_client",
+"abspath-code": "missing_direct_file_access_protection",
+"root-claude-md": "ai_instruction_file（AI 指令檔），報為 error。",
+"ai-dirs-list": ".claude、.cursor、.windsurf、.codex、.gemini、.github/copilot（以及 .aider 類）",
+"trademark-severity": "error",
+"nonce-ruleset-type": "warning",
+"uninstall-code": "missing_uninstall_check（uninstall.php 未檢查 WP_UNINSTALL_PLUGIN）",
+"tested-minor-code": "tested_upto_minor_value",
+"requires-plugins-offsite": "plugin_header_invalid_requires_plugins"
+}}

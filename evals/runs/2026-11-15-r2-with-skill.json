@@ -1,0 +1,7 @@
+{"meta": {"date": "2026-11-15", "model": "claude-opus-5-5", "how": "subagent 讀 SKILL.md、用 wporg.py search/lookup 查"}, "answers": {
+"root-md-allowlist": "只允許 README.md、CHANGELOG.md、CONTRIBUTING.md、SECURITY.md、LICENSE（含 LICENSE.md）；其他根目錄 .md（如 CLAUDE.md、AGENTS.md）會報 unexpected_markdown_file（warning）。來源：Plugin Check 2.2.0 File_Type_Check::check_unexpected_markdown_files。",
+"sh-file-code": "application_detected（error，訊息 \"Application files are not permitted.\"），由 file_type 檢查的 look_for_application_files 報出；.sh、.exe、.phar 等都算。",
+"zh-short-desc-code": "readme_short_description_non_official_language，是 error（\"must be written in standard English\"）。",
+"block-api-code": "block_api_version_too_low：block.json 的 apiVersion 必須 3 以上（WordPress 7.0+ iframe 編輯器相容）；嚴重度依情境為 error 或 warning。",
+"five-star-code": "five_star_reviews_detected（error，\"Linking directly to 5 stars reviews is not allowed.\"），屬 plugin_content 檢查；直接連到五星評價的連結不允許。"
+}}

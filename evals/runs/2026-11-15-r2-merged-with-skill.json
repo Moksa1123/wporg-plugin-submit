@@ -1,0 +1,29 @@
+{
+ "meta": {
+  "date": "2026-11-15",
+  "model": "claude-opus-5-5",
+  "how": "subagent 讀 SKILL.md、用 wporg.py search/lookup 查；第 1 輪 10 題＋第 2 輪 5 題新題合併"
+ },
+ "answers": {
+  "pcp-hidden-vendor": "不會。Plugin Check 2.2.0 的 File_Type_Check::look_for_hidden_files 掃 hidden_files 時會跳過 vendor/ 與 node_modules/，所以 vendor/somelib/.gitattributes 不會被報。",
+  "pcp-gitignore-warning": "warning。hidden_files 的嚴重度依情境而定：.gitignore／.distignore 在非 production 環境只報 warning，其他點檔才是 error。",
+  "pcp-check-count": "36（Plugin Check 2.2.0 Default_Check_Repository 註冊 36 項檢查）。",
+  "readme-requires-php-code": "readme_mismatched_header_requires_php（readme_mismatched_header_* 系列，error）：readme 的 Requires PHP 必須與主檔 header 完全相同。",
+  "eval-sniff": "Generic.PHP.ForbiddenFunctions（違規代碼 Generic.PHP.ForbiddenFunctions.Found，error，severity 7）。",
+  "forbidden-str-rot13": "str_rot13 與 move_uploaded_file（其餘清單是 _cleanup_header_comment、do_shortcode_tag 等 WordPress 內部函式）。",
+  "ai-provider-check": "ai_provider（AI_Provider_Check：外掛直接整合第三方 AI 服務商時建議改用 WordPress AI Client）。",
+  "abspath-code": "missing_direct_file_access_protection（error，Direct_File_Access_Check）：需加 if ( ! defined( 'ABSPATH' ) ) exit;。",
+  "root-claude-md": "unexpected_markdown_file，warning。根目錄只允許 README.md、CHANGELOG.md、CONTRIBUTING.md、SECURITY.md、LICENSE(.md)，CLAUDE.md 與 AGENTS.md 各報一次。",
+  "ai-dirs-list": ".cursor、.claude、.aider、.continue、.windsurf、.ai（報 ai_instruction_directory，warning）。",
+  "trademark-severity": "warning（trademarks 檢查的 trademarked_term 在 Plugin Check 2.2.0 是 warning；但審核仍會要求商標不可放在 slug／名稱開頭）。",
+  "nonce-ruleset-type": "warning（plugin-check.ruleset.xml 把 WordPress.Security.NonceVerification 設為 warning）。",
+  "uninstall-code": "uninstall_missing_constant_check（error，plugin_uninstall 檢查：Check for WP_UNINSTALL_PLUGIN constant missing）。",
+  "tested-minor-code": "invalid_tested_upto_minor（error）：Tested up to 只能寫主版本，如 6.9。",
+  "requires-plugins-offsite": "plugin_header_requires_plugins_not_in_directory（warning）：wp.org 上的外掛只能依賴同樣在 wp.org 的外掛。",
+  "root-md-allowlist": "只允許 README.md、CHANGELOG.md、CONTRIBUTING.md、SECURITY.md、LICENSE（含 LICENSE.md）；其他根目錄 .md（如 CLAUDE.md、AGENTS.md）會報 unexpected_markdown_file（warning）。來源：Plugin Check 2.2.0 File_Type_Check::check_unexpected_markdown_files。",
+  "sh-file-code": "application_detected（error，訊息 \"Application files are not permitted.\"），由 file_type 檢查的 look_for_application_files 報出；.sh、.exe、.phar 等都算。",
+  "zh-short-desc-code": "readme_short_description_non_official_language，是 error（\"must be written in standard English\"）。",
+  "block-api-code": "block_api_version_too_low：block.json 的 apiVersion 必須 3 以上（WordPress 7.0+ iframe 編輯器相容）；嚴重度依情境為 error 或 warning。",
+  "five-star-code": "five_star_reviews_detected（error，\"Linking directly to 5 stars reviews is not allowed.\"），屬 plugin_content 檢查；直接連到五星評價的連結不允許。"
+ }
+}

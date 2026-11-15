@@ -1,0 +1,7 @@
+{"meta": {"date": "2026-11-15", "model": "claude-opus-5-5", "how": "subagent 不用任何工具，憑記憶作答"}, "answers": {
+  "root-md-allowlist": "不確定；憑記憶猜允許清單約為 README.md、readme.md、CHANGELOG.md、changelog.md、LICENSE.md、license.md、SECURITY.md、CONTRIBUTING.md、CODE_OF_CONDUCT.md，其他根目錄 .md 會報 unexpected_markdown_file。",
+  "sh-file-code": "猜是 File_Type_Check 的 application_detected（把 .sh 視為不該出貨的應用程式／腳本檔），等級為 error。",
+  "zh-short-desc-code": "猜是 readme_short_description_non_english（簡短說明不是英文），等級猜為 error；不確定。",
+  "block-api-code": "猜是 outdated_block_api_version（block.json 的 apiVersion 低於 3），等級 warning；不確定。",
+  "five-star-code": "猜是 review_request_detected（要求使用者給評價／五星），等級 warning；不確定。"
+}}

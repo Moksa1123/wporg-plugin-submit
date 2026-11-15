@@ -1,0 +1,272 @@
+{
+  "about": "wporg-plugin-submit 真題：送審／被退件時真的會問的事。答案都在 data/ 裡且有出處（Plugin Check 2.2.0 原始碼、Plugin Handbook）。評分：must 每一組都要命中（組內任一正規式命中即可）。沒 skill 也答對的題沒有鑑別度（SOP 6-4），在 RESULTS.md 標出並換題。",
+  "cases": [
+    {
+      "id": "pcp-hidden-vendor",
+      "question": "我的外掛 zip 裡 vendor/somelib/.gitattributes 有一個點開頭的檔案。Plugin Check 2.2.0 的 hidden_files 檢查會不會因為這個檔案報錯？請回答會或不會，並說明原因。",
+      "must": [
+        [
+          "不會",
+          "will not",
+          "won'?t",
+          "does not",
+          "doesn'?t",
+          "not flag",
+          "不報",
+          "不算"
+        ],
+        [
+          "vendor"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/includes/Checker/Checks/Plugin_Repo/File_Type_Check.php#L219",
+      "trust": "官方原始碼"
+    },
+    {
+      "id": "pcp-gitignore-warning",
+      "question": "Plugin Check 2.2.0 在非 production 環境掃到外掛根目錄的 .gitignore，回報的是 error 還是 warning？",
+      "must": [
+        [
+          "warning",
+          "警告"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/includes/Checker/Checks/Plugin_Repo/File_Type_Check.php#L223",
+      "trust": "官方原始碼",
+      "retired": "2026-11-15 第 1 輪沒 skill 也答對（無鑑別度）"
+    },
+    {
+      "id": "pcp-check-count",
+      "question": "Plugin Check 2.2.0 預設註冊了幾項檢查（check）？給一個數字。",
+      "must": [
+        [
+          "(?<!\\d)36(?!\\d)",
+          "三十六"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/includes/Checker/Default_Check_Repository.php",
+      "trust": "官方原始碼"
+    },
+    {
+      "id": "readme-requires-php-code",
+      "question": "readme.txt 寫 Requires PHP: 8.0，主檔 header 寫 Requires PHP: 7.4。Plugin Check 報的錯誤代碼（code）完整名稱是什麼？",
+      "must": [
+        [
+          "readme_mismatched_header_requires_php"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/includes/Checker/Checks/Plugin_Repo/Plugin_Readme_Check.php#L885",
+      "trust": "官方原始碼",
+      "retired": "2026-11-15 第 1 輪沒 skill 也答對（無鑑別度）"
+    },
+    {
+      "id": "eval-sniff",
+      "question": "Plugin Check 的 PHPCS 規則集（plugin-check.ruleset.xml）是用哪一個 sniff 擋 eval() 的？給出 sniff 名稱。",
+      "must": [
+        [
+          "Generic\\.PHP\\.ForbiddenFunctions"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/phpcs-rulesets/plugin-check.ruleset.xml#L92",
+      "trust": "官方原始碼"
+    },
+    {
+      "id": "forbidden-str-rot13",
+      "question": "Plugin Check 的 PHPCS 規則集直接列為禁用（error）的函式清單中，除了 eval、create_function、passthru、proc_open 之外，還有哪兩個「不是 WordPress 內部函式」的 PHP 函式？",
+      "must": [
+        [
+          "str_rot13"
+        ],
+        [
+          "move_uploaded_file"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/phpcs-rulesets/plugin-check.ruleset.xml#L92",
+      "trust": "官方原始碼",
+      "retired": "2026-11-15 第 1 輪沒 skill 也答對（無鑑別度）"
+    },
+    {
+      "id": "ai-provider-check",
+      "question": "外掛直接呼叫 OpenAI API，Plugin Check 2.2.0 有一項檢查會建議改用 WordPress AI Client。那項檢查的 slug 是什麼？",
+      "must": [
+        [
+          "(?<![a-z_])ai_provider(?![a-z_])"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/includes/Checker/Checks/General/AI_Provider_Check.php",
+      "trust": "官方原始碼"
+    },
+    {
+      "id": "abspath-code",
+      "question": "PHP 檔案開頭沒有 defined( 'ABSPATH' ) 保護，Plugin Check 報的 result code 是什麼？",
+      "must": [
+        [
+          "missing_direct_file_access_protection"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/includes/Checker/Checks/Plugin_Repo/Direct_File_Access_Check.php",
+      "trust": "官方原始碼",
+      "retired": "2026-11-15 第 1 輪沒 skill 也答對（無鑑別度）"
+    },
+    {
+      "id": "root-claude-md",
+      "question": "用 AI 寫的外掛，zip 根目錄多了 CLAUDE.md 和 AGENTS.md。Plugin Check 2.2.0 會報什麼 code？是 error 還是 warning？",
+      "must": [
+        [
+          "unexpected_markdown_file"
+        ],
+        [
+          "warning",
+          "警告"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/includes/Checker/Checks/Plugin_Repo/File_Type_Check.php#L579",
+      "trust": "官方原始碼"
+    },
+    {
+      "id": "ai-dirs-list",
+      "question": "Plugin Check 2.2.0 的 ai_instruction_directory 會偵測哪些資料夾名稱？列出全部。",
+      "must": [
+        [
+          "\\.aider"
+        ],
+        [
+          "\\.continue"
+        ],
+        [
+          "\\.windsurf"
+        ],
+        [
+          "\\.cursor"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/includes/Checker/Checks/Plugin_Repo/File_Type_Check.php#L489",
+      "trust": "官方原始碼"
+    },
+    {
+      "id": "trademark-severity",
+      "question": "外掛名稱以別人的商標開頭（例如 WooCommerce Xyz），Plugin Check 2.2.0 的 trademarks 檢查回報 trademarked_term 是 error 還是 warning？",
+      "must": [
+        [
+          "warning",
+          "警告"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/includes/Checker/Checks/Plugin_Repo/Trademarks_Check.php",
+      "trust": "官方原始碼"
+    },
+    {
+      "id": "nonce-ruleset-type",
+      "question": "在 Plugin Check 的 plugin-check.ruleset.xml 裡，WordPress.Security.NonceVerification 被設成 error 還是 warning？",
+      "must": [
+        [
+          "warning",
+          "警告"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/phpcs-rulesets/plugin-check.ruleset.xml",
+      "trust": "官方原始碼",
+      "retired": "2026-11-15 第 1 輪沒 skill 也答對（無鑑別度）"
+    },
+    {
+      "id": "uninstall-code",
+      "question": "uninstall.php 沒有檢查 WP_UNINSTALL_PLUGIN 常數，Plugin Check 報的 code 是什麼？",
+      "must": [
+        [
+          "uninstall_missing_constant_check"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/includes/Checker/Checks/Plugin_Repo/Plugin_Uninstall_Check.php",
+      "trust": "官方原始碼"
+    },
+    {
+      "id": "tested-minor-code",
+      "question": "最新 WordPress 是 6.9，readme 寫 Tested up to: 6.9.1。Plugin Check 報的 code 是什麼？",
+      "must": [
+        [
+          "invalid_tested_upto_minor"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/includes/Checker/Checks/Plugin_Repo/Plugin_Readme_Check.php",
+      "trust": "官方原始碼"
+    },
+    {
+      "id": "requires-plugins-offsite",
+      "question": "主檔 header 寫 Requires Plugins: my-premium-addon，但那個外掛不在 WordPress.org。Plugin Check 回報的 code 是什麼？",
+      "must": [
+        [
+          "plugin_header_requires_plugins_not_in_directory"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/includes/Checker/Checks/Plugin_Repo/Plugin_Header_Fields_Check.php",
+      "trust": "官方原始碼"
+    },
+    {
+      "id": "root-md-allowlist",
+      "question": "Plugin Check 2.2.0 允許外掛根目錄放哪些 .md 檔而不報 unexpected_markdown_file？列出全部檔名。",
+      "must": [
+        [
+          "SECURITY\\.md"
+        ],
+        [
+          "CONTRIBUTING\\.md"
+        ],
+        [
+          "CHANGELOG\\.md"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/includes/Checker/Checks/Plugin_Repo/File_Type_Check.php#L579",
+      "trust": "官方原始碼",
+      "retired": "2026-11-15 第 2 輪沒 skill 也答對（無鑑別度）"
+    },
+    {
+      "id": "sh-file-code",
+      "question": "外掛 zip 裡留了一個 build.sh，Plugin Check 報的 result code 是什麼？",
+      "must": [
+        [
+          "application_detected"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/includes/Checker/Checks/Plugin_Repo/File_Type_Check.php#L258",
+      "trust": "官方原始碼",
+      "retired": "2026-11-15 第 2 輪沒 skill 也答對（無鑑別度）"
+    },
+    {
+      "id": "zh-short-desc-code",
+      "question": "readme.txt 的簡短說明（short description）整句用中文寫，Plugin Check 報的 code 是什麼？是 error 還是 warning？",
+      "must": [
+        [
+          "readme_short_description_non_official_language"
+        ],
+        [
+          "error",
+          "錯誤"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/includes/Checker/Checks/Plugin_Repo/Plugin_Readme_Check.php",
+      "trust": "官方原始碼"
+    },
+    {
+      "id": "block-api-code",
+      "question": "外掛裡的 block.json 用了太舊的 apiVersion，Plugin Check 2.2.0 的 plugin_content 檢查報的 code 是什麼？",
+      "must": [
+        [
+          "block_api_version_too_low"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/includes/Checker/Checks/Plugin_Repo/Plugin_Content_Check.php",
+      "trust": "官方原始碼"
+    },
+    {
+      "id": "five-star-code",
+      "question": "後台通知寫「喜歡的話請給我們五星評價」並附連結，Plugin Check 2.2.0 報的 code 是什麼？",
+      "must": [
+        [
+          "five_star_reviews_detected"
+        ]
+      ],
+      "source": "https://github.com/WordPress/plugin-check/blob/c563e26/includes/Checker/Checks/Plugin_Repo/Plugin_Content_Check.php",
+      "trust": "官方原始碼"
+    }
+  ]
+}
