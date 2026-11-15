@@ -1,0 +1,73 @@
+zh,en
+隱藏檔,hidden_files hidden dotfile
+點開頭,hidden dotfile
+退件,review rejected
+審核,review
+自動掃描,automated scan plugin check
+被擋,rejected error
+前綴,prefix PrefixAllGlobals
+命名衝突,prefix
+保留前綴,prefix reserved wp_
+載入 js,enqueue script
+載入 css,enqueue style
+script 標籤,enqueue script NonEnqueuedScript
+內嵌,inline enqueue
+cdn,remote offloading_files calling-files-remotely
+外部資源,remote offloading
+nonce,nonce
+權限,capability current_user_can permission_callback
+權限檢查,capability current_user_can
+跳脫,escape
+輸出,escape output
+過濾輸入,sanitize input
+清理,sanitize
+資料庫,wpdb prepare db
+sql,wpdb prepare db
+翻譯,i18n textdomain
+文字網域,textdomain
+授權,license gpl
+版本,version stable tag
+穩定版,stable tag
+版本不一致,version stable_tag_mismatch
+需求版本,requires
+最低版本,requires
+簡短說明,short description
+標籤,tags
+貢獻者,contributors
+截圖,screenshots assets
+橫幅,banner assets
+圖示,icon assets
+外部服務,external services undocumented-3rd-party
+第三方,external services 3rd party
+追蹤,tracking consent
+同意,consent opt-in
+商標,trademark
+試用,trialware
+解除安裝,uninstall
+移除外掛,uninstall
+上傳,upload wp_handle_upload
+寫檔,write_file WP_Filesystem
+混淆,obfuscation
+eval,eval forbidden
+更新檢查,update checker plugin_updater
+後台通知,admin notices dismissible
+打包,zip package build
+壓縮檔,zip package
+大小,size 10MB
+開發檔,dev unneeded folders
+vendor,vendor composer no-dev
+直接存取,direct file access ABSPATH
+heredoc,heredoc nowdoc
+遠端程式碼,remote code
+網址,slug permalink
+slug,slug permalink
+ai,ai ability provider
+mcp,mcp ability
+能力,ability
+webhook,webhook hash_equals
+簽章,signature hash_equals
+檢查項目,pcp check
+幾項,count
+錯誤碼,code
+警告,warning
+錯誤,error

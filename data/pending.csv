@@ -1,0 +1,7 @@
+date,question,why_not_found,asked_by,status
+2026-11-15,Is "== External services ==" the section name the review team asks for?,The Handbook asks for a disclosure but names no section and the sample readme.txt has none; the original review email that suggested the name was not saved,wporg-submit (SOP self-review),open
+2026-11-15,Is verifying webhook/IPN signatures with hash_equals() a stated review requirement?,No wp.org page found; rule kept as 推論 (PHP timing-safe compare),wporg-submit (SOP self-review),open
+2026-11-15,"Original review emails behind references/real-review-lessons.md (nonce_browser_redirect, hardcoded paths, raw superglobal logging)",The email text was not saved with the skill; rows are marked 推論 until the emails are found,wporg-submit (SOP self-review),open
+2026-11-15,"The 5 AI / Abilities / MCP rules beyond ""permission_callback is required""",Only permission_callback being required is in the Abilities API reference; data boundary / confirmation / MCP auth are our practice,wporg-submit (SOP self-review),open
+2026-11-15,Does the review team require writing only under uploads (not the plugin folder)?,No wp.org page found; PCP write_file only flags the write calls,wporg-submit (SOP self-review),open
+2026-11-15,Should preflight's prefix / enqueue / nonce scans stay heuristic grep or call the real PCP sniffs when phpcs + WPCS are installed?,Kept grep (no PHP needed); PCP itself needs a WordPress install. User decision,wporg-submit (SOP 補齊),open
