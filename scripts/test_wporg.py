@@ -396,7 +396,7 @@ class Data(unittest.TestCase):
 class Docs(unittest.TestCase):
     def test_check_numbers(self):
         import check_numbers
-        problems, _ = check_numbers.check()
+        problems = [p for _, ps, _ in check_numbers.check_all() for p in ps]
         self.assertEqual(problems, [])
 
     def test_skill_size(self):

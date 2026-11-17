@@ -1,0 +1,29 @@
+{
+  "name": "wporg-plugin-submit",
+  "displayName": "WP.org Plugin Submit (unofficial)",
+  "version": "1.1.0",
+  "description": "Get a WordPress plugin through the wordpress.org automated scan and manual review: a clean-zip builder, a 10-check pre-upload preflight, and review rules read from the Plugin Check source and the Plugin Handbook, each with its source. Unofficial: not made by or affiliated with WordPress.org or the WordPress Foundation.",
+  "author": {
+    "name": "Moksa",
+    "url": "https://moksaweb.com"
+  },
+  "homepage": "https://github.com/Moksa1123/wporg-plugin-submit#readme",
+  "repository": "https://github.com/Moksa1123/wporg-plugin-submit",
+  "license": "MIT",
+  "keywords": [
+    "wordpress",
+    "plugin-review",
+    "plugin-check",
+    "wordpress-org",
+    "phpcs",
+    "readme-txt",
+    "packaging"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/Moksa1123/wporg-plugin-submit#readme",
+  "supportUrl": "https://github.com/Moksa1123/wporg-plugin-submit/issues",
+  "privacyPolicyUrl": "https://github.com/Moksa1123/wporg-plugin-submit#what-it-runs-and-connects-to",
+  "skills": [
+    "./"
+  ]
+}
